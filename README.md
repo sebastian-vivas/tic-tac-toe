@@ -84,3 +84,23 @@ The application uses `useState` and `useEffect` for state management, which is w
 - Custom Hook Pattern: `useGameState` encapsulates all game state and actions, keeping components focused on the UI
 - TypeScript: Strict typing throughout prevents runtime errors and improves maintainability
 - Component Composition: Small, single-responsibility components (Cell, Board, GameScreen) enable reuse and easier testing
+
+## Screen recordings
+
+### Incorrect index cell calculation
+
+https://github.com/user-attachments/assets/ef73ef7c-4cc1-4d3f-898a-7a23b40a2d52
+
+**The bug**: The display shows the correct board state, but tapping certain cells will place the mark in the wrong position. The bug is on the onPress handler in Board.tsx. It passes row + col instead of index. This caused tapping on cells, like cell (1,0), to send index 1 when it should have been index 3.
+
+### UI not responsive in horizontal mode
+
+https://github.com/user-attachments/assets/5bb964ac-3f10-47c9-8a16-7392c477ba26
+
+**The bug**: When flipped in horizontal mode, the UI look good on the start screen, but when a user moves to the next screen parts of the text above the board are cut off. This is an easy fix with some styling to reduce the size of the board and text, however the outcome modal forces the game into portrait mode even though the user is still holding the device horizontally. 
+
+### Final demo
+
+https://github.com/user-attachments/assets/d220f1a1-cca4-49df-b70c-83fcbd9e2251
+
+
